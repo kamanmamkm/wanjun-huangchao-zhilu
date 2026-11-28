@@ -2,11 +2,11 @@
  * 歷史查案介面。題目內容見 js/data/cases.js。
  * 研究紀錄只在這部裝置，而且要學生自己開啟。
  */
-import { CASES, getCase } from "./data/cases.js?v=rad177";
+import { CASES, getCase } from "./data/cases.js?v=rad179";
 import { isGradeAllowed } from "./data/formYear.js?v=rad114";
 import { XP_REWARDS } from "./data/levels.js?v=rad90";
-import { updateUser, addXp } from "./storage.js?v=rad114";
-import { cloudSyncStatus } from "./cloud.js?v=rad176";
+import { updateUser, addXp } from "./storage.js?v=rad178";
+import { cloudSyncStatus } from "./cloud.js?v=rad178";
 
 const LOG_KEY = "huangchao_case_log_v1";
 const LOG_EXPORT_KEY = "huangchao_case_log_export_v1";

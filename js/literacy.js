@@ -5,7 +5,7 @@
 import { LITERACY, LITERACY_TASKS } from "./data/literacy.js?v=rad117";
 import { XP_REWARDS } from "./data/levels.js?v=rad107";
 import { filterByFormYear } from "./data/formYear.js?v=rad114";
-import { updateUser } from "./storage.js?v=rad177";
+import { updateUser } from "./storage.js?v=rad178";
 
 const OPEN_KEY = "huangchao_literacy_open";
 

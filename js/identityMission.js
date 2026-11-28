@@ -7,10 +7,10 @@ import {
   frameMission,
   missionKindLabel,
   visibleMissions,
-} from "./data/identityMissions.js?v=rad177";
-import { XP_REWARDS } from "./data/levels.js?v=rad177";
+} from "./data/identityMissions.js?v=rad178";
+import { XP_REWARDS } from "./data/levels.js?v=rad178";
 import { stageIdForUser } from "./data/levelStage.js?v=rad71";
-import { updateUser } from "./storage.js?v=rad177";
+import { updateUser } from "./storage.js?v=rad178";
 import { createBoardPlay, renderBoard, bindBoard, clearBoardTimer } from "./stageBoards.js?v=rad176";
 
 function esc(s) {

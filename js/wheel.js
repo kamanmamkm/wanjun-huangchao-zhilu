@@ -2,8 +2,8 @@
  * 天機輪分頁：每答對一題可轉一次，次數可累積。部分格派錦囊。
  */
 import { WHEEL_SLICES, CHARMS, wheelGradient, wheelStopAngle, pickWheelIndex } from "./data/wheel.js?v=rad67";
-import { wheelStatus, applyWheelPrize, charmCount } from "./progress.js?v=rad176";
-import { updateUser, addXp } from "./storage.js?v=rad177";
+import { wheelStatus, applyWheelPrize, charmCount } from "./progress.js?v=rad178";
+import { updateUser, addXp } from "./storage.js?v=rad178";
 
 function relic(body) {
   return `<svg class="wheel-glyph" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff8ea" stroke="#e4cf9a" stroke-width="1.4"/>${body}</svg>`;

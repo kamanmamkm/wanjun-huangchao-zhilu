@@ -5,7 +5,7 @@
  * 關城之後先再走一程。商隊沿歷史時空旅程行，每站解一件事再交去下一站。年代分開，唔好當成同一時的人。再走可以改經山路，市集同山路碰到的事唔同，河邊渡口亦會換一組。同一條次序換另一種石上寫法。同窗要帶自己的線索，同佢留下的一句一齊放，他的城仍是他的。關城列出探索、進步、未發現的支線。
  * 城門到松山之後，行旅「今晚未了」每日一句。有了樓閣，逢單數日由商人問。未到樓閣，仍然聽將領。答對只點亮已經屬於你的一個地方。
  */
-import { addXp, updateUser } from "./storage.js?v=rad114";
+import { addXp, updateUser } from "./storage.js?v=rad177";
 import { mountVoyageScene } from "./voyage3d.js?v=rad176";
 import {
   pactActive,

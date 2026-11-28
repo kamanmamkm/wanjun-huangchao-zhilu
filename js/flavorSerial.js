@@ -12,7 +12,7 @@ import {
 } from "./data/flavorSerial.js?v=rad98";
 import { XP_REWARDS } from "./data/levels.js?v=rad98";
 import { isoDay, DAILY_FLAVOR_HITS } from "./data/flavor.js?v=rad176";
-import { updateUser, addXp } from "./storage.js?v=rad114";
+import { updateUser, addXp } from "./storage.js?v=rad177";
 import { grantNamedRelic } from "./progress.js?v=rad176";
 import { logCaseEvent, researchOn } from "./case.js?v=rad118";
 

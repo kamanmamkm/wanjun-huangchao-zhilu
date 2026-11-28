@@ -37,7 +37,7 @@ import {
   updateUser,
   pushRecent,
   onUserWrite,
-} from "./storage.js?v=rad114";
+} from "./storage.js?v=rad177";
 import {
   userSnapshot,
   buildPromotionOrder,
@@ -71,11 +71,16 @@ import {
   renderCuoshi,
   bindJourney,
   renderLeaderboardPage,
-} from "./journey.js?v=rad176";
+} from "./journey.js?v=rad177";
 import { renderTeacherPage, bindTeacher } from "./teacher.js?v=rad176";
 import { renderPromoteReveal, renderLevelUpReveal, renderRelicReveal } from "./heroStage.js?v=rad79";
 import { getStageVisual } from "./data/stageVisuals.js?v=rad50";
 import { renderVoyage, bindVoyage, nightOf } from "./voyage.js?v=rad176";
+import {
+  renderIdentityMission,
+  bindIdentityMission,
+  startIdentityMission,
+} from "./identityMission.js?v=rad177";
 import { clearBoardTimer, createBoardPlay } from "./stageBoards.js?v=rad176";
 import { schoolDay } from "./data/flavorSerial.js?v=rad98";
 import { flavorLine, isoDay } from "./data/flavor.js?v=rad176";
@@ -102,7 +107,7 @@ import {
   registerWithCloud,
   scheduleCloudSync,
   onCloudSync,
-} from "./cloud.js?v=rad176";
+} from "./cloud.js?v=rad177";
 import { isTeacherPortal } from "./data/portal.js?v=rad78";
 
 captureCloudFromLocation();
@@ -168,6 +173,7 @@ let state = {
   cloudPushed: false,
   museumId: "",
   museumFocus: "",
+  identityMission: null,
 };
 
 function toast(msg) {
@@ -947,7 +953,9 @@ function renderShell(user) {
                                               ? renderLiteracy(user, state.literacyGranted)
                                               : state.view === "voyage"
                                                 ? renderVoyage(user, snap.stageId ?? idn.id)
-                                                : "";
+                                                : state.view === "identityMission"
+                                                  ? renderIdentityMission(state.identityMission)
+                                                  : "";
 
   const homeProto = state.view === "home" && !isTeacherPortal();
   const scene = state.view === "voyage";
@@ -1138,6 +1146,19 @@ function bindShellNav() {
       state.view = "museum";
       state.museumId = museumBtn.dataset.openMuseum || "hall";
       rememberMuseumOpen(getCurrentUser()?.username, state.museumId);
+      render();
+      return;
+    }
+    const missionBtn = e.target.closest("[data-open-mission]");
+    if (missionBtn) {
+      const play = startIdentityMission(getCurrentUser(), missionBtn.dataset.openMission || "");
+      if (!play) {
+        toast("這個任務尚未解鎖。");
+        return;
+      }
+      state.identityMission = play;
+      state.view = "identityMission";
+      state.openBag = false;
       render();
       return;
     }
@@ -1548,6 +1569,7 @@ function bindShell(user) {
     } catch {
       /* ignore */
     }
+    state.identityMission = null;
     state.view = "home";
     state.caseId = "";
     state.museumId = "";
@@ -1580,6 +1602,11 @@ function bindShell(user) {
     state.literacyGranted = false;
   }
   if (state.view === "museum") bindMuseum(user, { toast, render, state, getUser: getCurrentUser });
+  if (state.view === "identityMission") {
+    bindIdentityMission(user, { toast, render, state });
+  } else if (state.identityMission?.board) {
+    clearBoardTimer(state.identityMission.board);
+  }
 }
 
 function renderHome(user, char) {

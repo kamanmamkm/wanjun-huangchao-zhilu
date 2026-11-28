@@ -12,7 +12,7 @@ import {
   slotById,
 } from "./data/letters.js?v=rad97";
 import { XP_REWARDS } from "./data/levels.js?v=rad97";
-import { updateUser, addXp } from "./storage.js?v=rad114";
+import { updateUser, addXp } from "./storage.js?v=rad177";
 import { logCaseEvent, researchOn } from "./case.js?v=rad118";
 
 const OPEN_KEY = "huangchao_museum_open";

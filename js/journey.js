@@ -53,11 +53,12 @@ import {
   stageIdForUser,
 } from "./progress.js?v=rad176";
 import { getCloudUrl } from "./data/cloud.js?v=rad80";
-import { updateUser, addXp, pushRecent } from "./storage.js?v=rad114";
+import { updateUser, addXp, pushRecent } from "./storage.js?v=rad177";
 import { renderCaseEntry } from "./case.js?v=rad118";
 import { renderInquiryEntry } from "./inquiry.js?v=rad176";
 import { renderLiteracyEntry } from "./literacy.js?v=rad118";
 import { renderMuseumCard } from "./museum.js?v=rad118";
+import { renderIdentityMissionEntry, renderIdentityMissionDoor } from "./identityMission.js?v=rad177";
 import { getTrial } from "./data/trials.js";
 
 function chapterShortTitle(ch) {
@@ -574,6 +575,7 @@ export function renderJourneyHome(user, char, ui = {}) {
         <span class="play-door-title">單元闖關</span>
         <span class="play-door-go">揀單元</span>
       </button>
+      ${renderIdentityMissionDoor(user)}
     </section>
     <section class="home-challenge" id="home-challenge" tabindex="-1" aria-label="拆一句">
       <h3>拆一句</h3>
@@ -582,6 +584,8 @@ export function renderJourneyHome(user, char, ui = {}) {
     <details class="home-more" ${ui.openBag ? "open" : ""}>
       <summary>行囊與說明</summary>
       <div class="home-more-body">
+        <h3>身分任務</h3>
+        ${renderIdentityMissionEntry(user)}
         <div class="home-compact">
           ${renderInquiryEntry(user)}
           ${renderCaseEntry(user)}

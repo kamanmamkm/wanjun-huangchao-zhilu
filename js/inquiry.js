@@ -3,11 +3,11 @@
  * 經驗只在每一題第一次結案發一次，不加史績。保存失敗不顯示成功。
  * 舊存檔若仍是單一課題，讀取時會當成該題的紀錄，不會清掉。
  */
-import { INQUIRIES, INQUIRY, getInquiry } from "./data/inquiry.js?v=rad179";
-import { isGradeAllowed } from "./data/formYear.js?v=rad114";
-import { XP_REWARDS } from "./data/levels.js?v=rad103";
-import { updateUser } from "./storage.js?v=rad178";
-import { grantNamedRelic } from "./progress.js?v=rad178";
+import { INQUIRIES, INQUIRY, getInquiry } from "./data/inquiry.js?v=rad180";
+import { isGradeAllowed } from "./data/formYear.js?v=rad180";
+import { XP_REWARDS } from "./data/levels.js?v=rad180";
+import { updateUser } from "./storage.js?v=rad180";
+import { grantNamedRelic } from "./progress.js?v=rad180";
 
 const OPEN_KEY = "huangchao_inquiry_open";
 

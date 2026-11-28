@@ -10,10 +10,10 @@ import {
   letterDay,
   letterForDay,
   slotById,
-} from "./data/letters.js?v=rad97";
-import { XP_REWARDS } from "./data/levels.js?v=rad97";
-import { updateUser, addXp } from "./storage.js?v=rad178";
-import { logCaseEvent, researchOn } from "./case.js?v=rad179";
+} from "./data/letters.js?v=rad180";
+import { XP_REWARDS } from "./data/levels.js?v=rad180";
+import { updateUser, addXp } from "./storage.js?v=rad180";
+import { logCaseEvent, researchOn } from "./case.js?v=rad180";
 
 const OPEN_KEY = "huangchao_museum_open";
 const drafts = new Map();

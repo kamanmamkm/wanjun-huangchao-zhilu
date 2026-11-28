@@ -9,12 +9,12 @@ import {
   serialChapter,
   serialForDay,
   serialGoal,
-} from "./data/flavorSerial.js?v=rad98";
-import { XP_REWARDS } from "./data/levels.js?v=rad98";
-import { isoDay, DAILY_FLAVOR_HITS } from "./data/flavor.js?v=rad178";
-import { updateUser, addXp } from "./storage.js?v=rad178";
-import { grantNamedRelic } from "./progress.js?v=rad178";
-import { logCaseEvent, researchOn } from "./case.js?v=rad179";
+} from "./data/flavorSerial.js?v=rad180";
+import { XP_REWARDS } from "./data/levels.js?v=rad180";
+import { isoDay, DAILY_FLAVOR_HITS } from "./data/flavor.js?v=rad180";
+import { updateUser, addXp } from "./storage.js?v=rad180";
+import { grantNamedRelic } from "./progress.js?v=rad180";
+import { logCaseEvent, researchOn } from "./case.js?v=rad180";
 
 function esc(s) {
   return String(s || "")

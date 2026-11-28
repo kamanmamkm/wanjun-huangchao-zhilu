@@ -2,10 +2,10 @@
  * 人工智能素養三步。經驗只在第一次完成時發一次，不加史績。
  * 保存失敗不顯示成功。
  */
-import { LITERACY, LITERACY_TASKS } from "./data/literacy.js?v=rad117";
-import { XP_REWARDS } from "./data/levels.js?v=rad107";
-import { filterByFormYear } from "./data/formYear.js?v=rad114";
-import { updateUser } from "./storage.js?v=rad178";
+import { LITERACY, LITERACY_TASKS } from "./data/literacy.js?v=rad180";
+import { XP_REWARDS } from "./data/levels.js?v=rad180";
+import { filterByFormYear } from "./data/formYear.js?v=rad180";
+import { updateUser } from "./storage.js?v=rad180";
 
 const OPEN_KEY = "huangchao_literacy_open";
 

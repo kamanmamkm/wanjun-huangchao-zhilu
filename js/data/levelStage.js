@@ -2,7 +2,7 @@
  * 角色等級 ↔ 階段立繪／身份形象
  * 等級靠經驗；稱謂／造型取「已解鎖身份」同「等級帶」較高者。
  */
-import { getIdentity, identityDisplayName, outfitForIdentity } from "./identities.js?v=rad71";
+import { getIdentity, identityDisplayName, outfitForIdentity } from "./identities.js?v=rad180";
 import { levelFromXp } from "./levels.js";
 import {
   stageIdFromLevel,

@@ -1,10 +1,10 @@
 /**
  * 用戶資料：長卷／小遊戲累積經驗升等級；達到等級帶即轉身份。
  */
-import { migrateIdentityId, STARTING_IDENTITY_ID } from "./data/identities.js?v=rad71";
+import { migrateIdentityId, STARTING_IDENTITY_ID } from "./data/identities.js?v=rad180";
 import { normalizeHeroName } from "./data/characters.js";
-import { syncIdentityToLevel } from "./data/levelStage.js?v=rad71";
-import { normalizeFormYear, normalizeClassId, formYearFromClassId } from "./data/formYear.js?v=rad114";
+import { syncIdentityToLevel } from "./data/levelStage.js?v=rad180";
+import { normalizeFormYear, normalizeClassId, formYearFromClassId } from "./data/formYear.js?v=rad180";
 
 const USERS_KEY = "huangchao_users_v1";
 const SESSION_KEY = "huangchao_session_v1";

@@ -1,18 +1,18 @@
 /**
  * 全班史績榜＋同一學號雲端存檔（Google Apps Script）。
  */
-import { getCloudUrl } from "./data/cloud.js?v=rad80";
-import { userSnapshot, ensureArena } from "./progress.js?v=rad178";
-import { packIdentityMissions } from "./data/identityMissions.js?v=rad178";
-import { getCharacter, heroDisplayName } from "./data/characters.js?v=rad50";
+import { getCloudUrl } from "./data/cloud.js?v=rad180";
+import { userSnapshot, ensureArena } from "./progress.js?v=rad180";
+import { packIdentityMissions } from "./data/identityMissions.js?v=rad180";
+import { getCharacter, heroDisplayName } from "./data/characters.js?v=rad180";
 import {
   findLocalUser,
   upsertLocalUser,
   registerUser,
   setSession,
   migrateUser,
-} from "./storage.js?v=rad178";
-import { readKit, readList } from "./data/voyageEvents.js?v=rad178";
+} from "./storage.js?v=rad180";
+import { readKit, readList } from "./data/voyageEvents.js?v=rad180";
 
 let upsertTimer = null;
 let cloudFeatures = [];
@@ -244,7 +244,33 @@ export function packSave(user) {
       literacy: p.literacy || null,
       voyage: voyagePack(p.voyage),
       identityMissions: packIdentityMissions(p.identityMissions),
+      duel: packDuel(p.duel),
     },
+  };
+}
+
+function packDuel(raw) {
+  if (!raw || typeof raw !== "object") return undefined;
+  const seen = Array.isArray(raw.seen)
+    ? raw.seen
+        .map((x) => String(x || "").slice(0, 12))
+        .filter(Boolean)
+        .slice(-24)
+    : [];
+  const last =
+    raw.last && typeof raw.last === "object"
+      ? {
+          code: String(raw.last.code || "").slice(0, 8),
+          correct: Math.max(0, Math.min(8, Number(raw.last.correct) || 0)),
+          ms: Math.max(0, Math.min(180000, Number(raw.last.ms) || 0)),
+          at: Number(raw.last.at) || 0,
+        }
+      : undefined;
+  return {
+    xp: raw.xp ? 1 : 0,
+    played: Math.max(0, Math.min(9999, Number(raw.played) || 0)),
+    seen,
+    last,
   };
 }
 
@@ -454,6 +480,51 @@ export async function pushCloudSave(user) {
     if (!last?.ok) throw new Error(last?.error || "save-fail");
   }
   return last;
+}
+
+/** 同窗對決共用房：只寫存檔表，唔傳名次欄，所以唔會入史績榜。 */
+export async function putSharedBlob(username, secret, value) {
+  if (!getCloudUrl()) throw new Error("no-cloud");
+  const u = String(username || "")
+    .trim()
+    .toUpperCase();
+  const ph = await passwordFingerprint(u, secret);
+  const blob = await encodeBlob(JSON.stringify(value));
+  const at = Date.now();
+  const posted = await tryPostSave({ action: "keep", u, ph, at, blob });
+  if (posted) return posted;
+  const k = Math.max(1, Math.ceil(blob.length / CHUNK));
+  let last = null;
+  for (let i = 0; i < k; i++) {
+    last = await cloudGet({
+      action: "keep",
+      u,
+      ph,
+      at,
+      i,
+      k,
+      c: blob.slice(i * CHUNK, (i + 1) * CHUNK),
+    });
+    if (!last?.ok) throw new Error(last?.error || "save-fail");
+  }
+  return last;
+}
+
+export async function probeCloudAction(params) {
+  return cloudGet(params);
+}
+
+export async function getSharedBlob(username, secret) {
+  if (!getCloudUrl()) throw new Error("no-cloud");
+  const u = String(username || "")
+    .trim()
+    .toUpperCase();
+  const ph = await passwordFingerprint(u, secret);
+  const data = await cloudGet({ action: "recall", u, ph });
+  if (data?.error === "unknown") throw new Error("unknown");
+  if (data?.error === "auth") throw new Error("auth");
+  if (data?.error === "missing" || !data?.ok || !data.blob) throw new Error(data?.error || "missing");
+  return decodeBlob(data.blob);
 }
 
 export async function pullCloudSave(username, password) {

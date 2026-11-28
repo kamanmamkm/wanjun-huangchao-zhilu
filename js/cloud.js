@@ -2,7 +2,8 @@
  * 全班史績榜＋同一學號雲端存檔（Google Apps Script）。
  */
 import { getCloudUrl } from "./data/cloud.js?v=rad80";
-import { userSnapshot, ensureArena } from "./progress.js?v=rad177";
+import { userSnapshot, ensureArena } from "./progress.js?v=rad178";
+import { packIdentityMissions } from "./data/identityMissions.js?v=rad178";
 import { getCharacter, heroDisplayName } from "./data/characters.js?v=rad50";
 import {
   findLocalUser,
@@ -10,8 +11,8 @@ import {
   registerUser,
   setSession,
   migrateUser,
-} from "./storage.js?v=rad114";
-import { readKit, readList } from "./data/voyageEvents.js?v=rad177";
+} from "./storage.js?v=rad178";
+import { readKit, readList } from "./data/voyageEvents.js?v=rad178";
 
 let upsertTimer = null;
 let cloudFeatures = [];
@@ -242,6 +243,7 @@ export function packSave(user) {
       inquiry: p.inquiry || null,
       literacy: p.literacy || null,
       voyage: voyagePack(p.voyage),
+      identityMissions: packIdentityMissions(p.identityMissions),
     },
   };
 }

@@ -7,8 +7,8 @@
  * 關城列出探索、進步、資源同未發現的支線。
  * 城門到松山之後，行旅「今晚未了」每日一句。有了樓閣，逢單數日由商人問。未到樓閣，仍然聽將領。答對只點亮已經屬於你的一個地方。
  */
-import { addXp, updateUser } from "./storage.js?v=rad114";
-import { mountVoyageScene } from "./voyage3d.js?v=rad177";
+import { addXp, updateUser } from "./storage.js?v=rad178";
+import { mountVoyageScene } from "./voyage3d.js?v=rad178";
 import {
   pactActive,
   pactGoal,
@@ -27,7 +27,7 @@ import {
   taleRow,
   taleToast,
   taleWalking,
-} from "./data/tale.js?v=rad177";
+} from "./data/tale.js?v=rad178";
 import {
   eventFor,
   isEventStop,
@@ -40,7 +40,7 @@ import {
   stakeText,
   KIT_KEYS,
   KIT_LABEL,
-} from "./data/voyageEvents.js?v=rad177";
+} from "./data/voyageEvents.js?v=rad178";
 
 const XP_ONCE = 8;
 

@@ -82,6 +82,7 @@ function blankProgress() {
     chronicle: { promotions: [], restored: [], quotes: [] },
     recent: [],
     assignments: [],
+    identityMissions: {},
   };
 }
 

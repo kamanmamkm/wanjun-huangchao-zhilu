@@ -2,8 +2,8 @@ import { getCharacter, heroDisplayName } from "./data/characters.js?v=rad50";
 import { QUESTIONS } from "./data/questions.js?v=rad83";
 import { XP_REWARDS, outfitOf } from "./data/ranks.js?v=rad66";
 import { levelFromXp } from "./data/levels.js?v=rad66";
-import { DIALOGUES, dialoguesByIds } from "./data/dialogues.js?v=rad177";
-import { TIMELINE_SETS, WORDWALL_ROUNDS, timelineSetsByIds, bagFlipRound } from "./data/games.js?v=rad177";
+import { DIALOGUES, dialoguesByIds } from "./data/dialogues.js?v=rad178";
+import { TIMELINE_SETS, WORDWALL_ROUNDS, timelineSetsByIds, bagFlipRound } from "./data/games.js?v=rad178";
 import { CHARMS } from "./data/wheel.js?v=rad67";
 import {
   getUnit,
@@ -13,9 +13,9 @@ import {
   UNIT_TIMELINES,
   unitTimeline,
   unitFlip,
-} from "./data/units.js?v=rad177";
-import { unitBoard, unitRelic, feelLabel } from "./data/unitBoards.js?v=rad177";
-import { renderUnitBoardSection, bindUnitBoard, renderRelicSection, bindRelic } from "./unitPlay.js?v=rad177";
+} from "./data/units.js?v=rad178";
+import { unitBoard, unitRelic, feelLabel } from "./data/unitBoards.js?v=rad178";
+import { renderUnitBoardSection, bindUnitBoard, renderRelicSection, bindRelic } from "./unitPlay.js?v=rad178";
 import { VIDEOS } from "./data/videos.js?v=rad50";
 import { renderAvatar } from "./avatar.js?v=rad79";
 import {
@@ -29,7 +29,7 @@ import {
   resolveEnemyTurn,
   resolveGuardQuiz,
   hearts,
-} from "./data/shizhan.js?v=rad177";
+} from "./data/shizhan.js?v=rad178";
 import {
   getCurrentUser,
   clearSession,
@@ -37,7 +37,7 @@ import {
   updateUser,
   pushRecent,
   onUserWrite,
-} from "./storage.js?v=rad114";
+} from "./storage.js?v=rad178";
 import {
   userSnapshot,
   buildPromotionOrder,
@@ -56,10 +56,10 @@ import {
   clearHomeRun,
   charmCount,
   consumeCharm,
-} from "./progress.js?v=rad177";
-import { renderWheelPage, bindWheel } from "./wheel.js?v=rad177";
-import { renderCase, bindCase, rememberCaseOpen, recallCaseOpen, caseSaveNoteText } from "./case.js?v=rad177";
-import { renderInquiry, bindInquiry, recallInquiryOpen, rememberInquiryOpen } from "./inquiry.js?v=rad177";
+} from "./progress.js?v=rad178";
+import { renderWheelPage, bindWheel } from "./wheel.js?v=rad178";
+import { renderCase, bindCase, rememberCaseOpen, recallCaseOpen, caseSaveNoteText } from "./case.js?v=rad178";
+import { renderInquiry, bindInquiry, recallInquiryOpen, rememberInquiryOpen } from "./inquiry.js?v=rad178";
 import { renderLiteracy, bindLiteracy, recallLiteracyOpen, rememberLiteracyOpen, prepareLiteracyOpen } from "./literacy.js?v=rad118";
 import { renderMuseum, bindMuseum, recallMuseumOpen, rememberMuseumOpen } from "./museum.js?v=rad118";
 import {
@@ -71,14 +71,19 @@ import {
   renderCuoshi,
   bindJourney,
   renderLeaderboardPage,
-} from "./journey.js?v=rad177";
-import { renderTeacherPage, bindTeacher } from "./teacher.js?v=rad177";
+} from "./journey.js?v=rad178";
+import { renderTeacherPage, bindTeacher } from "./teacher.js?v=rad178";
 import { renderPromoteReveal, renderLevelUpReveal, renderRelicReveal } from "./heroStage.js?v=rad79";
 import { getStageVisual } from "./data/stageVisuals.js?v=rad50";
-import { renderVoyage, bindVoyage, nightOf } from "./voyage.js?v=rad177";
-import { clearBoardTimer, createBoardPlay } from "./stageBoards.js?v=rad177";
+import { renderVoyage, bindVoyage, nightOf } from "./voyage.js?v=rad178";
+import {
+  renderIdentityMission,
+  bindIdentityMission,
+  startIdentityMission,
+} from "./identityMission.js?v=rad178";
+import { clearBoardTimer, createBoardPlay } from "./stageBoards.js?v=rad178";
 import { schoolDay } from "./data/flavorSerial.js?v=rad98";
-import { flavorLine, isoDay } from "./data/flavor.js?v=rad177";
+import { flavorLine, isoDay } from "./data/flavor.js?v=rad178";
 import {
   FORM_YEARS,
   CONTENT_YEARS,
@@ -102,7 +107,7 @@ import {
   registerWithCloud,
   scheduleCloudSync,
   onCloudSync,
-} from "./cloud.js?v=rad177";
+} from "./cloud.js?v=rad178";
 import { isTeacherPortal } from "./data/portal.js?v=rad78";
 
 captureCloudFromLocation();
@@ -168,6 +173,7 @@ let state = {
   cloudPushed: false,
   museumId: "",
   museumFocus: "",
+  identityMission: null,
 };
 
 function toast(msg) {
@@ -947,7 +953,9 @@ function renderShell(user) {
                                               ? renderLiteracy(user, state.literacyGranted)
                                               : state.view === "voyage"
                                                 ? renderVoyage(user, snap.stageId ?? idn.id)
-                                                : "";
+                                                : state.view === "identityMission"
+                                                  ? renderIdentityMission(state.identityMission)
+                                                  : "";
 
   const homeProto = state.view === "home" && !isTeacherPortal();
   const scene = state.view === "voyage";
@@ -1138,6 +1146,19 @@ function bindShellNav() {
       state.view = "museum";
       state.museumId = museumBtn.dataset.openMuseum || "hall";
       rememberMuseumOpen(getCurrentUser()?.username, state.museumId);
+      render();
+      return;
+    }
+    const missionBtn = e.target.closest("[data-open-mission]");
+    if (missionBtn) {
+      const play = startIdentityMission(getCurrentUser(), missionBtn.dataset.openMission || "");
+      if (!play) {
+        toast("這個任務尚未解鎖。");
+        return;
+      }
+      state.identityMission = play;
+      state.view = "identityMission";
+      state.openBag = false;
       render();
       return;
     }
@@ -1548,6 +1569,7 @@ function bindShell(user) {
     } catch {
       /* ignore */
     }
+    state.identityMission = null;
     state.view = "home";
     state.caseId = "";
     state.museumId = "";
@@ -1580,6 +1602,11 @@ function bindShell(user) {
     state.literacyGranted = false;
   }
   if (state.view === "museum") bindMuseum(user, { toast, render, state, getUser: getCurrentUser });
+  if (state.view === "identityMission") {
+    bindIdentityMission(user, { toast, render, state });
+  } else if (state.identityMission?.board) {
+    clearBoardTimer(state.identityMission.board);
+  }
 }
 
 function renderHome(user, char) {

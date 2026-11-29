@@ -1,10 +1,10 @@
-import { getCharacter, heroDisplayName } from "./data/characters.js?v=rad50";
-import { QUESTIONS } from "./data/questions.js?v=rad83";
-import { XP_REWARDS, outfitOf } from "./data/ranks.js?v=rad66";
-import { levelFromXp } from "./data/levels.js?v=rad66";
-import { DIALOGUES, dialoguesByIds } from "./data/dialogues.js?v=rad179";
-import { TIMELINE_SETS, WORDWALL_ROUNDS, timelineSetsByIds, bagFlipRound } from "./data/games.js?v=rad178";
-import { CHARMS } from "./data/wheel.js?v=rad67";
+import { getCharacter, heroDisplayName } from "./data/characters.js?v=rad180";
+import { QUESTIONS } from "./data/questions.js?v=rad180";
+import { XP_REWARDS, outfitOf } from "./data/ranks.js?v=rad180";
+import { levelFromXp } from "./data/levels.js?v=rad180";
+import { DIALOGUES, dialoguesByIds } from "./data/dialogues.js?v=rad180";
+import { TIMELINE_SETS, WORDWALL_ROUNDS, timelineSetsByIds, bagFlipRound } from "./data/games.js?v=rad180";
+import { CHARMS } from "./data/wheel.js?v=rad180";
 import {
   getUnit,
   unitsOfGrade,
@@ -13,11 +13,11 @@ import {
   UNIT_TIMELINES,
   unitTimeline,
   unitFlip,
-} from "./data/units.js?v=rad179";
-import { unitBoard, unitRelic, feelLabel } from "./data/unitBoards.js?v=rad179";
-import { renderUnitBoardSection, bindUnitBoard, renderRelicSection, bindRelic } from "./unitPlay.js?v=rad178";
-import { VIDEOS } from "./data/videos.js?v=rad50";
-import { renderAvatar } from "./avatar.js?v=rad79";
+} from "./data/units.js?v=rad180";
+import { unitBoard, unitRelic, feelLabel } from "./data/unitBoards.js?v=rad180";
+import { renderUnitBoardSection, bindUnitBoard, renderRelicSection, bindRelic } from "./unitPlay.js?v=rad180";
+import { VIDEOS } from "./data/videos.js?v=rad180";
+import { renderAvatar } from "./avatar.js?v=rad180";
 import {
   CARD_TYPES,
   createBattle,
@@ -29,7 +29,7 @@ import {
   resolveEnemyTurn,
   resolveGuardQuiz,
   hearts,
-} from "./data/shizhan.js?v=rad178";
+} from "./data/shizhan.js?v=rad180";
 import {
   getCurrentUser,
   clearSession,
@@ -37,7 +37,7 @@ import {
   updateUser,
   pushRecent,
   onUserWrite,
-} from "./storage.js?v=rad178";
+} from "./storage.js?v=rad180";
 import {
   userSnapshot,
   buildPromotionOrder,
@@ -56,12 +56,12 @@ import {
   clearHomeRun,
   charmCount,
   consumeCharm,
-} from "./progress.js?v=rad178";
-import { renderWheelPage, bindWheel } from "./wheel.js?v=rad178";
-import { renderCase, bindCase, rememberCaseOpen, recallCaseOpen, caseSaveNoteText } from "./case.js?v=rad179";
-import { renderInquiry, bindInquiry, recallInquiryOpen, rememberInquiryOpen } from "./inquiry.js?v=rad179";
-import { renderLiteracy, bindLiteracy, recallLiteracyOpen, rememberLiteracyOpen, prepareLiteracyOpen } from "./literacy.js?v=rad118";
-import { renderMuseum, bindMuseum, recallMuseumOpen, rememberMuseumOpen } from "./museum.js?v=rad179";
+} from "./progress.js?v=rad180";
+import { renderWheelPage, bindWheel } from "./wheel.js?v=rad180";
+import { renderCase, bindCase, rememberCaseOpen, recallCaseOpen, caseSaveNoteText } from "./case.js?v=rad180";
+import { renderInquiry, bindInquiry, recallInquiryOpen, rememberInquiryOpen } from "./inquiry.js?v=rad180";
+import { renderLiteracy, bindLiteracy, recallLiteracyOpen, rememberLiteracyOpen, prepareLiteracyOpen } from "./literacy.js?v=rad180";
+import { renderMuseum, bindMuseum, recallMuseumOpen, rememberMuseumOpen } from "./museum.js?v=rad180";
 import {
   renderJourneyHome,
   renderScroll,
@@ -71,19 +71,20 @@ import {
   renderCuoshi,
   bindJourney,
   renderLeaderboardPage,
-} from "./journey.js?v=rad179";
-import { renderTeacherPage, bindTeacher } from "./teacher.js?v=rad178";
-import { renderPromoteReveal, renderLevelUpReveal, renderRelicReveal } from "./heroStage.js?v=rad79";
-import { getStageVisual } from "./data/stageVisuals.js?v=rad50";
-import { renderVoyage, bindVoyage, nightOf } from "./voyage.js?v=rad178";
+} from "./journey.js?v=rad180";
+import { renderTeacherPage, bindTeacher } from "./teacher.js?v=rad180";
+import { renderPromoteReveal, renderLevelUpReveal, renderRelicReveal } from "./heroStage.js?v=rad180";
+import { getStageVisual } from "./data/stageVisuals.js?v=rad180";
+import { renderVoyage, bindVoyage, nightOf } from "./voyage.js?v=rad180";
+import { renderDuel, bindDuel, pauseDuelTimers } from "./duel.js?v=rad180";
 import {
   renderIdentityMission,
   bindIdentityMission,
   startIdentityMission,
-} from "./identityMission.js?v=rad178";
-import { clearBoardTimer, createBoardPlay } from "./stageBoards.js?v=rad178";
-import { schoolDay } from "./data/flavorSerial.js?v=rad98";
-import { flavorLine, isoDay } from "./data/flavor.js?v=rad178";
+} from "./identityMission.js?v=rad180";
+import { clearBoardTimer, createBoardPlay } from "./stageBoards.js?v=rad180";
+import { schoolDay } from "./data/flavorSerial.js?v=rad180";
+import { flavorLine, isoDay } from "./data/flavor.js?v=rad180";
 import {
   FORM_YEARS,
   CONTENT_YEARS,
@@ -95,9 +96,9 @@ import {
   normalizeClassId,
   formYearFromClassId,
   classIdHint,
-} from "./data/formYear.js?v=rad114";
-import { pickRandomHeroName, isPooledHeroName, HERO_NAME_COUNT } from "./data/heroNames.js?v=rad50";
-import { captureCloudFromLocation, getCloudUrl } from "./data/cloud.js?v=rad80";
+} from "./data/formYear.js?v=rad180";
+import { pickRandomHeroName, isPooledHeroName, HERO_NAME_COUNT } from "./data/heroNames.js?v=rad180";
+import { captureCloudFromLocation, getCloudUrl } from "./data/cloud.js?v=rad180";
 import {
   pullCloudBoard,
   scheduleCloudUpsert,
@@ -107,8 +108,8 @@ import {
   registerWithCloud,
   scheduleCloudSync,
   onCloudSync,
-} from "./cloud.js?v=rad178";
-import { isTeacherPortal } from "./data/portal.js?v=rad78";
+} from "./cloud.js?v=rad180";
+import { isTeacherPortal } from "./data/portal.js?v=rad180";
 
 captureCloudFromLocation();
 
@@ -955,7 +956,9 @@ function renderShell(user) {
                                                 ? renderVoyage(user, snap.stageId ?? idn.id)
                                                 : state.view === "identityMission"
                                                   ? renderIdentityMission(state.identityMission)
-                                                  : "";
+                                                  : state.view === "duel"
+                                                    ? renderDuel(user, state)
+                                                    : "";
 
   const homeProto = state.view === "home" && !isTeacherPortal();
   const scene = state.view === "voyage";
@@ -1570,6 +1573,8 @@ function bindShell(user) {
       /* ignore */
     }
     state.identityMission = null;
+    state.duel = null;
+    pauseDuelTimers();
     state.view = "home";
     state.caseId = "";
     state.museumId = "";
@@ -1607,6 +1612,8 @@ function bindShell(user) {
   } else if (state.identityMission?.board) {
     clearBoardTimer(state.identityMission.board);
   }
+  if (state.view === "duel") bindDuel(user, { state, render, toast });
+  else pauseDuelTimers();
 }
 
 function renderHome(user, char) {

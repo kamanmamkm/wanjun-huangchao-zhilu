@@ -1,4 +1,4 @@
-import { isGradeAllowed, normalizeFormYear } from "./formYear.js?v=rad114";
+import { isGradeAllowed, normalizeFormYear } from "./formYear.js?v=rad180";
 
 /** 與古人對話：選擇回應，答得貼近史實／價值觀得分 */
 

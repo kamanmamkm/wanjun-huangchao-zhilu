@@ -1,7 +1,7 @@
 /**
  * 《任平生》主介面：行旅首頁、歷史長卷、待考札記、史冊
  */
-import { CHAPTERS, chapterList } from "./data/chapters.js?v=rad178";
+import { CHAPTERS, chapterList } from "./data/chapters.js?v=rad180";
 import {
   isBoardGame,
   interactCopy,
@@ -9,19 +9,19 @@ import {
   renderBoard,
   bindBoard,
   clearBoardTimer,
-} from "./stageBoards.js?v=rad178";
-import { XP_REWARDS } from "./data/levels.js?v=rad66";
-import { CUOSHI_BATTLES, getCuoshi, bossPack, nextBossId, wrongLineOf } from "./data/cuoshi.js?v=rad179";
-import { IDENTITIES } from "./data/identities.js?v=rad71";
+} from "./stageBoards.js?v=rad180";
+import { XP_REWARDS } from "./data/levels.js?v=rad180";
+import { CUOSHI_BATTLES, getCuoshi, bossPack, nextBossId, wrongLineOf } from "./data/cuoshi.js?v=rad180";
+import { IDENTITIES } from "./data/identities.js?v=rad180";
 import { getStageVisual, SKILL_BARS, skillFill, realmLabel } from "./data/stageVisuals.js";
 import { heroDisplayName, normalizeHeroName } from "./data/characters.js";
 import { pickRandomHeroName, HERO_NAME_COUNT } from "./data/heroNames.js";
-import { renderAvatar } from "./avatar.js?v=rad79";
-import { renderHeroStage, renderStudyCompanion, renderPromoteReveal } from "./heroStage.js?v=rad79";
-import { nextHook, nextStageAfter, todayEncounter, dailyStageQuestions, hydrateStageQuestions, flavorDoneToday, flavorHitsToday, DAILY_FLAVOR_HITS } from "./data/flavor.js?v=rad178";
-import { renderFlavorSerial, renderSerialAside, bindFlavorSerial, serialLeadsFlavor, serialHookDetail, serialGoalChip } from "./flavorSerial.js?v=rad179";
-import { schoolDay } from "./data/flavorSerial.js?v=rad98";
-import { nightOf } from "./voyage.js?v=rad178";
+import { renderAvatar } from "./avatar.js?v=rad180";
+import { renderHeroStage, renderStudyCompanion, renderPromoteReveal } from "./heroStage.js?v=rad180";
+import { nextHook, nextStageAfter, todayEncounter, dailyStageQuestions, hydrateStageQuestions, flavorDoneToday, flavorHitsToday, DAILY_FLAVOR_HITS } from "./data/flavor.js?v=rad180";
+import { renderFlavorSerial, renderSerialAside, bindFlavorSerial, serialLeadsFlavor, serialHookDetail, serialGoalChip } from "./flavorSerial.js?v=rad180";
+import { schoolDay } from "./data/flavorSerial.js?v=rad180";
+import { nightOf } from "./voyage.js?v=rad180";
 import {
   userSnapshot,
   wheelStatus,
@@ -51,14 +51,14 @@ import {
   arenaStandings,
   levelBandLines,
   stageIdForUser,
-} from "./progress.js?v=rad178";
-import { getCloudUrl } from "./data/cloud.js?v=rad80";
-import { updateUser, addXp, pushRecent } from "./storage.js?v=rad178";
-import { renderCaseEntry } from "./case.js?v=rad179";
-import { renderInquiryEntry } from "./inquiry.js?v=rad179";
-import { renderLiteracyEntry } from "./literacy.js?v=rad118";
-import { renderMuseumCard } from "./museum.js?v=rad179";
-import { renderIdentityMissionEntry, renderIdentityMissionDoor } from "./identityMission.js?v=rad178";
+} from "./progress.js?v=rad180";
+import { getCloudUrl } from "./data/cloud.js?v=rad180";
+import { updateUser, addXp, pushRecent } from "./storage.js?v=rad180";
+import { renderCaseEntry } from "./case.js?v=rad180";
+import { renderInquiryEntry } from "./inquiry.js?v=rad180";
+import { renderLiteracyEntry } from "./literacy.js?v=rad180";
+import { renderMuseumCard } from "./museum.js?v=rad180";
+import { renderIdentityMissionEntry, renderIdentityMissionDoor } from "./identityMission.js?v=rad180";
 import { getTrial } from "./data/trials.js";
 
 function chapterShortTitle(ch) {
@@ -574,6 +574,11 @@ export function renderJourneyHome(user, char, ui = {}) {
         <span class="play-door-kicker">闖關</span>
         <span class="play-door-title">單元闖關</span>
         <span class="play-door-go">揀單元</span>
+      </button>
+      <button type="button" class="play-door" data-goto="duel">
+        <span class="play-door-kicker">對決</span>
+        <span class="play-door-title">同窗對決</span>
+        <span class="play-door-go">開局</span>
       </button>
       ${renderIdentityMissionDoor(user)}
     </section>

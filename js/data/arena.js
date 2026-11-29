@@ -1,7 +1,7 @@
 /**
  * 科舉擬榜：虛擬同窗，專同玩家較本週史績（唔冒充本班實名）。
  */
-import { isoDay } from "./flavor.js";
+import { isoDay } from "./flavor.js?v=rad180";
 
 export const ARENA_RIVALS = [
   { id: "ar_chen", name: "陳墨書", vibe: "晨讀不輟" },

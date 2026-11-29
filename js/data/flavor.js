@@ -1,9 +1,9 @@
 /**
  * 短循環趣味：答題旁白、過關信物、今日機緣、下回鉤。
  */
-import { CHAPTERS, chapterList } from "./chapters.js?v=rad178";
-import { QUESTIONS } from "./questions.js?v=rad83";
-import { filterByFormYear } from "./formYear.js?v=rad114";
+import { CHAPTERS, chapterList } from "./chapters.js?v=rad180";
+import { QUESTIONS } from "./questions.js?v=rad180";
+import { filterByFormYear } from "./formYear.js?v=rad180";
 
 const GOOD_LINES = [
   "善。這一點站得住。",

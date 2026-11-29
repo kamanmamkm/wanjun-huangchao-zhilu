@@ -1,7 +1,7 @@
 /**
  * 晉升條件評估、掌握度、錯題札記、章節進度
  */
-import { levelFromXp } from "./data/levels.js?v=rad50";
+import { levelFromXp } from "./data/levels.js?v=rad180";
 import {
   getIdentity,
   identityDisplayName,
@@ -12,13 +12,13 @@ import {
   migrateIdentityId,
   STARTING_IDENTITY_ID,
   IDENTITIES,
-} from "./data/identities.js?v=rad71";
-import { CHAPTERS, REMEDIALS } from "./data/chapters.js?v=rad178";
-import { relicFor, isoDay } from "./data/flavor.js?v=rad178";
-import { WHEEL_SLICES } from "./data/wheel.js?v=rad67";
-import { ARENA_RIVALS, rivalWeekScore, weekId } from "./data/arena.js?v=rad73";
+} from "./data/identities.js?v=rad180";
+import { CHAPTERS, REMEDIALS } from "./data/chapters.js?v=rad180";
+import { relicFor, isoDay } from "./data/flavor.js?v=rad180";
+import { WHEEL_SLICES } from "./data/wheel.js?v=rad180";
+import { ARENA_RIVALS, rivalWeekScore, weekId } from "./data/arena.js?v=rad180";
 import { getTrial } from "./data/trials.js";
-import { stageIdFromLevel, stageIdForUser, syncIdentityToLevel, levelBandLines, nextStageMinLevel, LEVEL_STAGE_BANDS } from "./data/levelStage.js?v=rad71";
+import { stageIdFromLevel, stageIdForUser, syncIdentityToLevel, levelBandLines, nextStageMinLevel, LEVEL_STAGE_BANDS } from "./data/levelStage.js?v=rad180";
 
 export {
   IDENTITY_DISCLAIMER,

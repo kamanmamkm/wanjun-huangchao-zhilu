@@ -3,10 +3,10 @@
  * 原創中史科教學玩法，並非三國殺複製品，不含官方牌面／技能原文
  * 出牌只抽行過嘅章（任一關已完成）同本年級嘅現有題。打贏仍然加經驗。
  */
-import { QUESTIONS, checkFill } from "./questions.js";
+import { QUESTIONS, checkFill } from "./questions.js?v=rad180";
 import { RIVALS } from "./characters.js";
-import { CHAPTERS } from "./chapters.js?v=rad178";
-import { filterByFormYear } from "./formYear.js?v=rad114";
+import { CHAPTERS } from "./chapters.js?v=rad180";
+import { filterByFormYear } from "./formYear.js?v=rad180";
 
 export const SHIZHAN_MAX_HP = 4;
 

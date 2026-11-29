@@ -1,4 +1,4 @@
-import { filterByFormYear, isGradeAllowed, normalizeFormYear } from "./formYear.js?v=rad114";
+import { filterByFormYear, isGradeAllowed, normalizeFormYear } from "./formYear.js?v=rad180";
 
 /** 時間線事件（排先後）——每套題池較大，開局隨機抽若干題，打亂後由學生排成由早到晚 */
 export const TIMELINE_SETS = [
